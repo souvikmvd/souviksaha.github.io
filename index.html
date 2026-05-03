@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Souvik Saha – Assistant Professor & Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0b1f3a;
+    --navy-mid: #1a3356;
+    --teal: #00897b;
+    --teal-light: #4db6ac;
+    --teal-pale: #e0f2f1;
+    --gold: #c9a84c;
+    --gold-light: #f5e6c0;
+    --offwhite: #f7f5f0;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --gray-light: #e8e6e1;
+    --text: #1a1a2e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(11,31,58,0.97);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    height: 64px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,137,123,0.15);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 5%;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    pointer-events: none;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,137,123,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,137,123,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    padding: 8rem 4rem 4rem 8rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    border: 1px solid rgba(77,182,172,0.4);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-name span { color: var(--gold); }
+
+  .hero-title {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-bio {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 11px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #00796b; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 11px 28px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Hero visual panel */
+  .hero-visual {
+    padding: 8rem 6rem 4rem 2rem;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .interest-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--teal);
+    padding: 1rem 1.4rem;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s;
+    animation: fadeSlide 0.6s ease both;
+  }
+  .interest-card:nth-child(2) { animation-delay: 0.1s; border-left-color: var(--gold); }
+  .interest-card:nth-child(3) { animation-delay: 0.2s; border-left-color: var(--teal-light); }
+  .interest-card:nth-child(4) { animation-delay: 0.3s; border-left-color: var(--gold); }
+  .interest-card:nth-child(5) { animation-delay: 0.4s; border-left-color: var(--teal); }
+
+  .interest-card:hover { background: rgba(255,255,255,0.07); transform: translateX(4px); }
+
+  .interest-card-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 3px;
+  }
+  .interest-card-title {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 400;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 0; }
+  .section-inner { max-width: 1100px; margin: 0 auto; padding: 0 4rem; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--navy);
+    margin-bottom: 3rem;
+    line-height: 1.2;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--white); }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--gray-light);
+    position: relative;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-left {}
+
+  .timeline-year {
+    font-size: 0.8rem;
+    color: var(--teal);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .timeline-org {
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.875rem;
+    color: var(--gray);
+    line-height: 1.75;
+  }
+
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+  .tag {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: var(--teal-pale);
+    color: #00695c;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .tag-gold { background: var(--gold-light); color: #7d5a00; }
+
+  /* EDUCATION */
+  #education { background: var(--offwhite); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-top: 3px solid var(--teal);
+    padding: 1.75rem;
+    border-radius: 4px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .edu-card.gold-top { border-top-color: var(--gold); }
+  .edu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .edu-field {
+    font-size: 0.8rem;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .edu-inst {
+    font-size: 0.85rem;
+    color: var(--text);
+    font-weight: 400;
+    margin-bottom: 3px;
+  }
+  .edu-year {
+    font-size: 0.78rem;
+    color: var(--gray);
+  }
+  .edu-note {
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    color: #b8860b;
+    background: var(--gold-light);
+    padding: 3px 8px;
+    border-radius: 2px;
+    display: inline-block;
+    font-weight: 500;
+  }
+
+  /* PUBLICATIONS */
+  #publications { background: var(--white); }
+
+  .pub-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.5rem;
+    border: 1px solid var(--gray-light);
+    border-radius: 4px;
+    background: var(--white);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .pub-item:hover { border-color: var(--teal-light); background: #f9fdfc; }
+
+  .pub-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gray-light);
+    line-height: 1;
+    text-align: center;
+    padding-top: 2px;
+    font-weight: 600;
+  }
+
+  .pub-title {
+    font-size: 0.92rem;
+    color: var(--navy);
+    font-weight: 500;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .pub-meta {
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .pub-badge {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .badge-q1 { background: #e8f5e9; color: #2e7d32; }
+  .badge-q2 { background: #e3f2fd; color: #1565c0; }
+  .badge-q3 { background: #fff8e1; color: #e65100; }
+  .badge-scopus { background: #ede7f6; color: #4527a0; }
+
+  .pub-link {
+    font-size: 0.75rem;
+    color: var(--teal);
+    text-decoration: none;
+    margin-left: 8px;
+    font-weight: 400;
+  }
+  .pub-link:hover { text-decoration: underline; }
+
+  /* PATENTS */
+  #patents { background: var(--navy); }
+  #patents .section-title { color: var(--white); }
+  #patents .section-label { color: var(--gold); }
+  #patents .section-label::before { background: var(--gold); }
+
+  .patents-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .patent-card {
+    border: 1px solid rgba(201,168,76,0.25);
+    border-top: 3px solid var(--gold);
+    padding: 2rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+  .patent-card:hover { background: rgba(255,255,255,0.07); }
+
+  .patent-reg {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+  .patent-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  .patent-date {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* AWARDS */
+  #awards { background: var(--offwhite); }
+
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  .award-item {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-left: 3px solid var(--gold);
+    padding: 1.25rem 1.4rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: transform 0.15s;
+  }
+  .award-item:hover { transform: translateX(3px); }
+
+  .award-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: var(--gold-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+
+  .award-text {
+    font-size: 0.875rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* COURSES */
+  #courses { background: var(--white); }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .course-pill {
+    background: var(--offwhite);
+    border: 1px solid var(--gray-light);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--text);
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .course-pill:hover { background: var(--teal-pale); border-color: var(--teal-light); }
+
+  /* CONTACT */
+  #contact { background: var(--navy-mid); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-label { color: var(--teal-light); }
+  #contact .section-label::before { background: var(--teal-light); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(0,137,123,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .contact-value a { color: var(--teal-light); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  .ids-grid { display: flex; flex-direction: column; gap: 1rem; }
+
+  .id-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 1rem 1.4rem;
+    border-radius: 4px;
+  }
+  .id-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 4px;
+  }
+  .id-value {
+    font-family: 'DM Sans', monospace;
+    font-size: 0.85rem;
+    color: var(--gold);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 7rem 2rem 2rem; }
+    .hero-visual { display: none; }
+    .section-inner { padding: 0 2rem; }
+    .timeline-item { grid-template-columns: 1fr; }
+    .patents-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Dr. Souvik Saha</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Assistant Professor · Researcher</div>
+    <h1 class="hero-name">Dr. Souvik<br><span>Saha</span></h1>
+    <p class="hero-title">Computer Applications · Amity University Kolkata</p>
+    <p class="hero-bio">
+      Researcher specialising in underwater wireless sensor networks, FPGA-based system design, signal processing, VLSI design, and IoT systems. PhD from NIT Patna with a focus on secure and energy-efficient localization in underwater acoustic sensor networks.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Journal Papers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">16</div>
+        <div class="stat-label">Conferences</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Teaching</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Patents</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#publications" class="btn-primary">View Publications</a>
+      <a href="#contact" class="btn-secondary">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="interest-card">
+      <div class="interest-card-label">Research Area 01</div>
+      <div class="interest-card-title">Underwater Wireless Sensor Networks</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-card-label">Research Area 02</div>
+      <div class="interest-card-title">FPGA-based System Design</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-card-label">Research Area 03</div>
+      <div class="interest-card-title">VLSI Design & Signal Processing</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-card-label">Research Area 04</div>
+      <div class="interest-card-title">IoT Systems (Raspberry Pi)</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-card-label">PhD Thesis Focus</div>
+      <div class="interest-card-title">Secure & Energy-Efficient Localization · UASN</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Academic Career</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-year">Aug 2024 – Present</div>
+          <div class="timeline-org">Amity Institute of Information Technology<br>Amity University Kolkata</div>
+        </div>
+        <div>
+          <div class="timeline-role">Assistant Professor (Gr-III)</div>
+          <div class="timeline-desc">
+            Delivering undergraduate courses in Computer Applications. Integrating interactive learning activities and technology tools into curriculum design.
+          </div>
+          <div class="timeline-tags">
+            <span class="tag">Computer Applications</span>
+            <span class="tag">Curriculum Design</span>
+            <span class="tag">Kolkata, WB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-year">Aug 2014 – Aug 2024</div>
+          <div class="timeline-org">University of Engineering and Management<br>Jaipur, Rajasthan</div>
+        </div>
+        <div>
+          <div class="timeline-role">Assistant Professor</div>
+          <div class="timeline-desc">
+            Developed and delivered engaging UG courses achieving a 95% course completion rate with positive student evaluations. Published 7 research articles in reputable journals and presented at 13 international conferences spanning IoT, embedded systems, VLSI, and underwater wireless sensor networks. Mentored 20+ undergraduate students in research projects, career planning, and course selection.
+          </div>
+          <div class="timeline-tags">
+            <span class="tag">IoT</span>
+            <span class="tag">Embedded Systems</span>
+            <span class="tag">VLSI</span>
+            <span class="tag">UWSN</span>
+            <span class="tag tag-gold">NPTEL Mentor</span>
+            <span class="tag tag-gold">Elite – CMOS VLSI Design</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+
+      <div class="edu-card">
+        <div class="edu-degree">Ph.D.</div>
+        <div class="edu-field">Electronics & Communication Engineering</div>
+        <div class="edu-inst">National Institute of Technology Patna</div>
+        <div class="edu-year">Awarded December 2023</div>
+        <div class="edu-note">Secure & Energy-Efficient Localization · UASN</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-degree">M.Tech.</div>
+        <div class="edu-field">Microelectronics & VLSI Technology</div>
+        <div class="edu-inst">Maulana Abul Kalam Azad University of Technology (MAKAUT), Kolkata</div>
+        <div class="edu-year">2013</div>
+      </div>
+
+      <div class="edu-card gold-top">
+        <div class="edu-degree">M.Sc.</div>
+        <div class="edu-field">Electronics</div>
+        <div class="edu-inst">Devi Ahilya Vishwavidyalaya (DAVV), Indore</div>
+        <div class="edu-year">2011</div>
+        <div class="edu-note">🏅 Gold Medal — 1st Position</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-degree">B.Sc. (Hons.)</div>
+        <div class="edu-field">Electronics</div>
+        <div class="edu-inst">Surendra Nath Evening College, Calcutta University</div>
+        <div class="edu-year">2008</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="section-label">Scholarly Output</div>
+    <h2 class="section-title">Refereed Journal Publications</h2>
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-num">1</div>
+        <div>
+          <div class="pub-title">TSN-SLP: A Trusted Sybil Node-based Source Location Privacy Scheme using Evidence Theory in Underwater Sensor Networks</div>
+          <div class="pub-meta">Souvik Saha, Angshuman Khan, Rajeev Arya · <em>ACM Transactions on Sensor Networks</em>, 22(3), Article 23, May 2026</div>
+          <span class="pub-badge badge-q1">SCI Q1</span>
+          <a href="https://doi.org/10.1145/3800936" class="pub-link" target="_blank">DOI ↗</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">2</div>
+        <div>
+          <div class="pub-title">Charge Plasma Doped Heterostructure TFET Biosensor for Diverse Biomolecular Sensing</div>
+          <div class="pub-meta">Sen, S., Khan, A. & Saha, S. · <em>Semiconductors</em> 58, 690–697 (2024)</div>
+          <span class="pub-badge badge-q3">SCI Q3</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">3</div>
+        <div>
+          <div class="pub-title">An Evolved Algorithm for Underwater Acoustic Sensor Node Localization Enhancement using Reference Node</div>
+          <div class="pub-meta">Souvik Saha, Rajeev Arya · <em>Physical Communication</em>, 2022</div>
+          <span class="pub-badge badge-q2">SCI Q2</span>
+          <a href="https://doi.org/10.1016/j.phycom.2022.101827" class="pub-link" target="_blank">DOI ↗</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">4</div>
+        <div>
+          <div class="pub-title">ARCMT: Anchor Node-based Range Free Cooperative Multi Trusted Secure Underwater Localization using Fuzzifier</div>
+          <div class="pub-meta">Souvik Saha, Rajeev Arya · <em>Computer Communication</em>, 2022</div>
+          <span class="pub-badge badge-q1">SCI Q1</span>
+          <a href="https://doi.org/10.1016/j.comcom.2022.07.016" class="pub-link" target="_blank">DOI ↗</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">5</div>
+        <div>
+          <div class="pub-title">Adaptive Virtual Anchor Node based Underwater Localization using Improved Shortest Path Algorithm and PSO Technique</div>
+          <div class="pub-meta">Saha, S., Arya, R. · <em>Concurrency and Computation: Practice and Experience</em>, 2021</div>
+          <span class="pub-badge badge-q2">SCI Q2</span>
+          <a href="https://doi.org/10.1002/cpe.6552" class="pub-link" target="_blank">DOI ↗</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">6</div>
+        <div>
+          <div class="pub-title">Improved Hybrid Node Localization using the Wild Horse Optimization in the Underwater Environment</div>
+          <div class="pub-meta">Souvik Saha, Rajeev Arya · <em>Int. J. System Assurance Engineering and Management</em>, 2021</div>
+          <span class="pub-badge badge-q2">SCI Q2</span>
+          <a href="https://doi.org/10.1007/s13198-021-01388-1" class="pub-link" target="_blank">DOI ↗</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">7</div>
+        <div>
+          <div class="pub-title">FPGA Implementation of Vedic Squarer for Communication Systems</div>
+          <div class="pub-meta">Angshuman Khan, Sudip Halder, Souvik Saha, Rajeev Arya · <em>Int. J. Sensors, Wireless Communication, and Control</em>, 2020</div>
+          <span class="pub-badge badge-scopus">Scopus</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">8</div>
+        <div>
+          <div class="pub-title">A Novel Architecture of RNS-based Lifting Integer Wavelet Transform (IWT)</div>
+          <div class="pub-meta">S. Saha, U.N. Thakur, Prof A. Sinha · <em>Int. J. of VLSI Design & Communication Systems</em>, Vol. 6, 2015</div>
+          <span class="pub-badge badge-scopus">UGC Care</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PATENTS -->
+<section id="patents">
+  <div class="section-inner">
+    <div class="section-label">Intellectual Property</div>
+    <h2 class="section-title">Patents & Registrations</h2>
+    <div class="patents-grid">
+
+      <div class="patent-card">
+        <div class="patent-reg">UK Design Registration No. 6494538 · Granted Jan 2026</div>
+        <div class="patent-title">Artificial Intelligence-based Nerve Activation Device for Healthcare Treatment</div>
+        <div class="patent-date">United Kingdom — Design Registration</div>
+      </div>
+
+      <div class="patent-card">
+        <div class="patent-reg">Indian Design Registration No. 460632-001 · Registered May 2025</div>
+        <div class="patent-title">Pill Dispenser with Real-Time Monitoring and Dosage Tracking Device</div>
+        <div class="patent-date">India — Design Registration</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-inner">
+    <div class="section-label">Recognition</div>
+    <h2 class="section-title">Awards & Certifications</h2>
+    <div class="awards-grid">
+
+      <div class="award-item">
+        <div class="award-icon">🏅</div>
+        <div class="award-text"><strong>Gold Medal</strong> — 1st Position, M.Sc. Electronics, DAVV Indore</div>
+      </div>
+
+      <div class="award-item">
+        <div class="award-icon">📋</div>
+        <div class="award-text">GATE Examination Qualified — 2011 and 2012</div>
+      </div>
+
+      <div class="award-item">
+        <div class="award-icon">🎖️</div>
+        <div class="award-text">Certificate of Appreciation — NPTEL Mentor</div>
+      </div>
+
+      <div class="award-item">
+        <div class="award-icon">🥈</div>
+        <div class="award-text"><strong>Silver Award</strong> — NPTEL Online: Principles of Communication Systems-1 & Principles of Signals and Systems</div>
+      </div>
+
+      <div class="award-item">
+        <div class="award-icon">⭐</div>
+        <div class="award-text"><strong>Elite Award</strong> — NPTEL Online FDP: CMOS Digital VLSI Design</div>
+      </div>
+
+      <div class="award-item">
+        <div class="award-icon">📜</div>
+        <div class="award-text">Online Certification — Analog Communication</div>
+      </div>
+
+      <div class="award-item">
+        <div class="award-icon">🏆</div>
+        <div class="award-text">Certificate of Coordination — National Network Security Championship (Network Bulls, ACM & IIT Delhi)</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-inner">
+    <div class="section-label">Teaching</div>
+    <h2 class="section-title">Courses Taught</h2>
+    <div class="courses-grid">
+      <div class="course-pill">Machine Learning</div>
+      <div class="course-pill">Computer Networks</div>
+      <div class="course-pill">Computer Architecture</div>
+      <div class="course-pill">Microprocessor & Microcontroller</div>
+      <div class="course-pill">Digital Signal Processing</div>
+      <div class="course-pill">Signals & Systems</div>
+      <div class="course-pill">Solid State Devices</div>
+      <div class="course-pill">Internet of Things</div>
+      <div class="course-pill">Embedded Systems</div>
+      <div class="course-pill">Basic Electrical & Electronics I</div>
+      <div class="course-pill">Basic Electrical & Electronics II</div>
+      <div class="course-pill">IT Workshop (MATLAB)</div>
+      <div class="course-pill">Analog Electronics</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:souvik.saha2009@gmail.com">souvik.saha2009@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91-7976468189 / 7073754291</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">36 CC Roychowdhury Sarani, Subhash Nagar, Dumdum Cantonment, Kolkata – 700065</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏛️</div>
+          <div>
+            <div class="contact-label">Institution</div>
+            <div class="contact-value">Amity Institute of Information Technology<br>Amity University Kolkata</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ids-grid">
+        <div class="id-item">
+          <div class="id-label">Google Scholar</div>
+          <div class="id-value">UYNX130AAAAJ</div>
+        </div>
+        <div class="id-item">
+          <div class="id-label">Scopus ID</div>
+          <div class="id-value">57201700251</div>
+        </div>
+        <div class="id-item">
+          <div class="id-label">ORCID</div>
+          <div class="id-value">0000-0003-1835-159X</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Dr. Souvik Saha</div>
+  <div class="footer-copy">Assistant Professor, Amity University Kolkata · Kolkata, India</div>
+</footer>
+
+</body>
+</html>
